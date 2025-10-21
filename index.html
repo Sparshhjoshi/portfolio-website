@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sparsh Joshi – Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #3d56c3 0%, #764ba2 100%);
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff08" points="0,0 1000,300 1000,1000 0,700"/></svg>');
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #fff, #a8edea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #ff6b6b, #ee5a6f);
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(148, 138, 138, 0.1);
+      color: rgb(216, 212, 212);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #ff5252, #e91e63);
+      box-shadow: 0 8px 30px rgba(181, 176, 176, 0.6);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(231, 228, 228, 0.25);
+      border-color:rgba(251, 251, 251, 0.25);
+      box-shadow: 0 8px 25px rgba(192, 182, 182, 0.2);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 5rem 0;
+      background: white;
+      position: relative;
+    }
+
+    .section:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #2d3748;
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .section-title:hover {
+      color: #667eea;
+      transform: scale(1.05);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .section-title:hover::after {
+      width: 100px;
+      background: linear-gradient(45deg, #ff6b6b, #ee5a6f);
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      background: linear-gradient(135deg, #667eea, #790ce6);
+      height: 300px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+      transition: left 0.5s;
+    }
+
+    .about-image:hover {
+      transform: rotate(5deg) scale(1.05);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    .about-image:hover::before {
+      left: 100%;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #4a5568;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-category {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .skill-category::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+    }
+
+    .skill-category:hover::before {
+      transform: scaleX(1);
+    }
+
+    .skill-category:hover .skill-icon {
+      transform: rotate(360deg) scale(1.2);
+      background: linear-gradient(45deg, #ff6b6b, #ee5a6f);
+    }
+
+    .skill-category h3 {
+      color: #2d3748;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-icon {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border-radius: 50%;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      padding: 0.5rem 0;
+      color: #4a5568;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .skill-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Experience Section */
+    .experience-item {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+      border-left: 5px solid #667eea;
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .experience-title {
+      color: #2d3748;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .experience-date {
+      color: #667eea;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .experience-description {
+      color: #4a5568;
+      line-height: 1.7;
+    }
+
+    .experience-achievements {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .experience-achievements li {
+      padding: 0.3rem 0;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .experience-achievements li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    /* Contact Section */
+    .contact {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+    }
+
+    .contact-content {
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .contact-link:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-link:hover span:first-child {
+      animation: wiggle 0.6s ease;
+    }
+
+    .contact-link:hover::before {
+      left: 100%;
+    }
+
+    @keyframes wiggle {
+      0%, 7% { transform: rotateZ(0); }
+      15% { transform: rotateZ(-15deg); }
+      20% { transform: rotateZ(10deg); }
+      25% { transform: rotateZ(-10deg); }
+      30% { transform: rotateZ(6deg); }
+      35% { transform: rotateZ(-4deg); }
+      40%, 100% { transform: rotateZ(0); }
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a202c;
+      color: #a0aec0;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.1rem;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-header {
+        flex-direction: column;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Loading animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Sparsh Joshi</h1>
+      <p class="subtitle">Student | Video Editor | Aspiring Full-Stack Developer</p>
+      <div class="hero-cta">
+        <a href="#about" class="btn btn-primary">About Me</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title fade-in">About Me</h2>
+      <div class="about-content fade-in">
+        <div class="about-image">🎬</div>
+        <div class="about-text">
+          <p>Creative and detail-oriented video editor with a passion for visual storytelling. I specialize in editing content for influencers and brands, especially in the beauty, lifestyle, and hospitality sectors. With a strong grasp of digital branding and editing tools, I deliver engaging videos that boost audience interaction.</p>
+          <br>
+          <p>Currently expanding into full-stack web development to merge creativity with technical expertise. I'm pursuing my Bachelor of Technology in Computer Science at VIT Bhopal University, where I'm building a solid foundation in both creative and technical domains.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title fade-in">Skills & Expertise</h2>
+      <div class="skills-grid">
+        <div class="skill-category fade-in">
+          <h3><div class="skill-icon"></div>Video Editing & Post-Production</h3>
+          <ul class="skill-list">
+            <li>Adobe Premiere Pro</li>
+            <li>After Effects</li>
+            <li>Basic Color Grading</li>
+            <li>Text Animation</li>
+            <li>2D Animation</li>
+            <li>Motion Graphics</li>
+          </ul>
+        </div>
+        
+        <div class="skill-category fade-in">
+          <h3><div class="skill-icon"></div>Content Creation</h3>
+          <ul class="skill-list">
+            <li>Instagram Reels</li>
+            <li>YouTube Shorts</li>
+            <li>Branding Videos</li>
+            <li>Poster Design</li>
+            <li>Creative Direction</li>
+            <li>Storyboarding</li>
+          </ul>
+        </div>
+        
+        <div class="skill-category fade-in">
+          <h3><div class="skill-icon"></div>Web Development</h3>
+          <ul class="skill-list">
+            <li>HTML, CSS, JavaScript</li>
+            <li>Node.js & Express.js (Basic)</li>
+            <li>Java (OOP Concepts, Basic DSA)</li>
+            <li>VS Code, Git & GitHub</li>
+            <li>Full-Stack Development (Learning)</li>
+            <li>REST APIs (Learning)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="section" id="experience">
+    <div class="container">
+      <h2 class="section-title fade-in">Work Experience</h2>
+      <div class="experience-item fade-in">
+        <div class="experience-header">
+          <h3 class="experience-title">Freelance Video Editor</h3>
+          <span class="experience-date">March 2023 – Present</span>
+        </div>
+        <div class="experience-description">
+          <p>Specialized in creating engaging content for influencers, hotels, restaurants, and startups across various industries including beauty, lifestyle, and hospitality sectors.</p>
+          <ul class="experience-achievements">
+            <li>Produced engaging Instagram reels and promotional videos for hotels and restaurants to improve social media presence</li>
+            <li>Collaborated with influencers and business clients to deliver visually appealing content aligned with their branding strategies</li>
+            <li>Created financial explainer videos for Moneybys Financials, simplifying complex financial topics for broader reach</li>
+            <li>Edited promotional content for Turantlo startup, enhancing brand awareness and social engagement</li>
+            <li>Applied motion graphics, transitions, and advanced editing techniques to boost visual impact</li>
+            <li>Managed multiple projects under strict deadlines, ensuring consistent quality and client satisfaction</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section class="section" id="education">
+    <div class="container">
+      <h2 class="section-title fade-in">Education</h2>
+      <div class="experience-item fade-in">
+        <div class="experience-header">
+          <h3 class="experience-title">Bachelor of Technology – Computer Science</h3>
+          <span class="experience-date">2023 – Present</span>
+        </div>
+        <div class="experience-description">
+          <p><strong>VIT Bhopal University</strong></p>
+          <p>Currently pursuing my degree in Computer Science, focusing on software development, data structures, algorithms, and web technologies. Actively working on projects that combine my creative background with technical skills.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <h2 class="section-title fade-in">My Work</h2>
+      <div class="about-content fade-in">
+        <div class="about-text" style="text-align: center;">
+          <p>Explore my video editing projects and creative work. From Instagram reels to brand promotional content, I've worked with various clients to create engaging visual stories.</p>
+          <br>
+          <a href="https://drive.google.com/drive/folders/1PhendiIoJ7vs_-LAnnkPTSLd7PWmnp-F?usp=drive_link" target="_blank" class="btn btn-primary">View My Video Portfolio</a>
+          <br><br>
+          <a href="https://docs.google.com/document/d/1LtnHbKoukRIEV9ulZaV8MxscntloaMZQ/edit?usp=sharing&ouid=112417291850573602840&rtpof=true&sd=true" class="btn btn-primary" download>Download Resume (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-content">
+        <h2 class="section-title" style="color: white;">Let's Connect</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9;">Ready to bring your vision to life? Let's discuss your next project!</p>
+        
+        <div class="contact-links">
+          <a href="mailto:sparshj567@gmail.com" class="contact-link">
+            <span>📧</span>
+            <span>sparshj567@gmail.com</span>
+          </a>
+          <a href="tel:+918079024879" class="contact-link">
+            <span>📱</span>
+            <span>+91 8079024879</span>
+          </a>
+          <a href="https://instagram.com/sparshhh_joshi" target="_blank" class="contact-link">
+            <span>📷</span>
+            <span>Instagram</span>
+          </a>
+          <a href="https://www.linkedin.com/in/sparsh-joshi-a550a828a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="contact-link">
+            <span>💼</span>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Sparsh Joshi.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Fade in animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Add loading animation
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '1';
+    });
+  </script>
+
+</body>
+</html>
